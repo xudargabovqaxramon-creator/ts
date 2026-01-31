@@ -189,5 +189,258 @@ function length_str(str: string[]) {
 }
 
 
-// -------------------------------------------------------
+// ------------------------ 8 - mavzu -------------------------------
 
+
+
+
+// ===================== 1-BO‘LIM 
+
+// 1.
+function identity<T>(value: T): T {
+  return value;
+}
+
+// 2.
+function firstElement<T>(arr: T[]): T | undefined {
+  return arr[0];
+}
+
+// 3
+function lastElement<T>(arr: T[]): T | undefined {
+  return arr[arr.length - 1];
+}
+
+// 4.
+interface KeyValue<K, V> {
+  key: K;
+  value: V;
+}
+
+const myObject: KeyValue<number, string> = {
+  key: 1,
+  value: "Hello"
+};
+
+// 5. 
+function getLength<T extends { length: number }>(item: T): number {
+  return item.length;
+}
+
+// 6. 
+function minNumber(arr: number[]): number | undefined {
+  return arr.length ? Math.min(...arr) : undefined;
+}
+
+
+// ===================== 2-BO‘LIM 
+
+// 1. 
+function mergeObjects<T, U>(obj1: T, obj2: U): T & U {
+  return { ...obj1, ...obj2 };
+}
+
+// 2. 
+function sortArray<T extends number | string>(arr: T[]): T[] {
+  return [...arr].sort();
+}
+
+// 3. 
+interface Storage<T> {
+  create(item: T): void;
+  read(): T[];
+  delete(index: number): void;
+}
+
+class DataStore<T> implements Storage<T> {
+  private data: T[] = [];
+
+  create(item: T): void {
+    this.data.push(item);
+  }
+
+  read(): T[] {
+    return this.data;
+  }
+
+  delete(index: number): void {
+    this.data.splice(index, 1);
+  }
+}
+
+// 4.
+class ArrayManager<T> {
+  private items: T[] = [];
+
+  add(item: T): void {
+    this.items.push(item);
+  }
+
+  remove(index: number): void {
+    this.items.splice(index, 1);
+  }
+
+  length(): number {
+    return this.items.length;
+  }
+}
+
+// 5. 
+function printValue<T extends number | string>(value: T): T {
+  return value;
+}
+
+// 6. 
+function uniqueArray<T>(arr: T[]): T[] {
+  return Array.from(new Set(arr));
+}
+
+// ===================== 3-BO‘LIM =====================
+
+// 1. Generic KeyValueStore klassi (o‘zaro bog‘liq key-value)
+class KeyValueStore<K, V> {
+  private store = new Map<K, V>();
+
+  // Juftlik qo‘shish
+  set(key: K, value: V): void {
+    this.store.set(key, value);
+  }
+
+  // Key bo‘yicha value qaytarish
+  get(key: K): V | undefined {
+    return this.store.get(key);
+  }
+}
+
+
+// 2. Generic Stack (LIFO) ma’lumot tuzilmasi
+class Stack<T> {
+  private items: T[] = [];
+
+  // Element qo‘shish
+  push(item: T): void {
+    this.items.push(item);
+  }
+
+  // Elementni olib tashlash
+  pop(): T | undefined {
+    return this.items.pop();
+  }
+
+  // Eng yuqori elementni ko‘rish
+  peek(): T | undefined {
+    return this.items[this.items.length - 1];
+  }
+
+  // Stack bo‘shmi?
+  isEmpty(): boolean {
+    return this.items.length === 0;
+  }
+}
+
+
+// 3. Generic guruhlash (groupBy) funksiyasi
+function groupBy<T, K extends string | number>(
+  arr: T[],
+  criteria: (item: T) => K
+): Record<K, T[]> {
+  return arr.reduce((acc, item) => {
+    const key = criteria(item);
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(item);
+    return acc;
+  }, {} as Record<K, T[]>);
+}
+
+
+// 4. Ikki turdagi key-value juftliklarini birlashtirish
+function mergeKeyValue<K, V>(
+  a: { key: K; value: V },
+  b: { key: K; value: V }
+): Array<{ key: K; value: V }> {
+  return [a, b];
+}
+
+
+// 5. Cheklangan uzunlikdagi array yaratuvchi funksiya
+function limitedArray<T>(maxLength: number) {
+  const arr: T[] = [];
+
+  return {
+    add(item: T) {
+      if (arr.length >= maxLength) {
+        throw new Error("Maksimal uzunlikdan oshib ketdi!");
+      }
+      arr.push(item);
+    },
+    getAll(): T[] {
+      return arr;
+    }
+  };
+}
+
+
+// ===================== 4-BO‘LIM
+
+// 1. 
+class Queue<T> {
+  private items: T[] = [];
+
+  enqueue(item: T): void {
+    this.items.push(item);
+  }
+
+  dequeue(): T | undefined {
+    return this.items.shift();
+  }
+
+  front(): T | undefined {
+    return this.items[0];
+  }
+
+
+  isEmpty(): boolean {
+    return this.items.length === 0;
+  }
+}
+
+
+// 2. 
+interface NestedObject<T> {
+  value: T;
+  children?: NestedObject<T>[];
+}
+
+
+// 3.
+function filterByType<T, U extends T>(
+  arr: T[],
+  guard: (item: T) => item is U
+): U[] {
+  return arr.filter(guard);
+}
+
+
+// 4. 
+function uniqueElements<T>(arr: T[]): T[] {
+  return [...new Set(arr)];
+}
+
+
+// 5. 
+class DualStore<T, U> {
+  private keys: T[] = [];
+  private values: U[] = [];
+
+  add(key: T, value: U): void {
+    this.keys.push(key);
+    this.values.push(value);
+  }
+
+  getAll(): { key: T; value: U }[] {
+    return this.keys.map((key, i) => ({
+      key,
+      value: this.values[i]
+    }));
+  }
+}
